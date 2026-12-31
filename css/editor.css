@@ -1,0 +1,25 @@
+/* Tampilan mode edit foto (?edit=1). Tidak terlihat oleh tamu. */
+.icon-button { width: 44px; height: 44px; border: 2px solid var(--ink); background: var(--accent); }
+.editor-launch { position: fixed; right: 20px; top: 20px; z-index: 60; border: 2px solid var(--ink); background: var(--accent); padding: 11px 17px; font-weight: 700; box-shadow: 4px 4px var(--ink); min-height: 48px; }
+#photo-editor { width: min(440px, calc(100% - 24px)); max-height: 90svh; padding: 24px; background: var(--paper); color: var(--ink); border: 2px solid var(--ink); border-radius: 0; overflow: auto; }
+#photo-editor::backdrop { background: #252015b3; backdrop-filter: blur(3px); }
+.editor-head { display: flex; justify-content: space-between; align-items: center; gap: 15px; }
+.editor-head small { font-size: 10px; letter-spacing: .12em; }
+.editor-head h2 { font-family: var(--display); font-size: 40px; margin-top: 8px; }
+.editor-head .icon-button { font-size: 26px; }
+.editor-intro, .editor-hint, .editor-footnote { font-size: 12px; line-height: 1.7; color: var(--muted); margin: 14px 0; }
+#photo-editor > label { display: block; font-size: 12px; font-weight: 700; margin: 14px 0 7px; }
+#photo-editor select, #editor-path { display: block; width: 100%; min-height: 44px; border: 1px solid var(--ink); padding: 9px; background: var(--paper); font-size: 16px; }
+.editor-tabs { display: grid; grid-template-columns: 1fr 1fr; margin: 18px 0; border: 1px solid var(--ink); }
+.editor-tabs button { border: 0; background: transparent; padding: 11px 5px; font-size: 12px; min-height: 44px; }
+.editor-tabs button[aria-pressed=true] { background: var(--ink); color: var(--paper); }
+#editor-stage { width: min(100%, 285px); margin-inline: auto; max-height: 320px; position: relative; border: 2px solid var(--ink); overflow: hidden; touch-action: none; cursor: grab; }
+#editor-stage:active { cursor: grabbing; }
+#editor-stage > .photo-slot { position: absolute; inset: 0; }
+.editor-crosshair { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(transparent calc(50% - .5px), #fffa 50%, transparent calc(50% + .5px)), linear-gradient(90deg, transparent calc(50% - .5px), #fffa 50%, transparent calc(50% + .5px)); }
+#photo-editor > .slider-label { display: flex; justify-content: space-between; }
+#photo-editor input[type=range] { display: block; width: 100%; accent-color: var(--crimson); min-height: 36px; margin: 0; }
+.editor-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px; }
+.editor-actions .btn { font-size: 11px; padding: 10px 8px; }
+.editor-actions .primary { grid-column: 1 / -1; font-size: 13px; }
+.editor-status { font-size: 12px; color: var(--crimson); margin-top: 16px; }
